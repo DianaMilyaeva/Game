@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://Art/RussoOne.ttf" id="font"]
+[ext_resource type="Theme" path="res://MenuTheme.tres" id="theme"]
+[ext_resource type="Script" path="res://CharacterCreation.cs" id="script"]
+
+[node name="Creation" type="Control"]
+offset_right = 640.0
+offset_bottom = 704.0
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Heading" type="Label" parent="."]
+offset_left = 44.0
+offset_top = 140.0
+offset_right = 596.0
+offset_bottom = 211.0
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 37
+text = "Создание героя"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroName" type="LineEdit" parent="."]
+offset_left = 76.0
+offset_top = 258.0
+offset_right = 564.0
+offset_bottom = 330.0
+placeholder_text = "Имя героя"
+alignment = 1
+max_length = 14
+select_all_on_focus = true
+
+[node name="Warning" type="Label" parent="."]
+visible = false
+offset_left = 44.0
+offset_top = 349.0
+offset_right = 596.0
+offset_bottom = 391.0
+theme_override_colors/font_color = Color(1, 0.56, 0.48, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+text = "Добавь буквы и убери спецсимволы"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Actions" type="VBoxContainer" parent="."]
+offset_right = 640.0
+offset_bottom = 577.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 2
+
+[node name="Create" type="Button" parent="Actions"]
+custom_minimum_size = Vector2(488, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+text = "Создать"
+
+[node name="Back" type="Button" parent="Actions"]
+custom_minimum_size = Vector2(488, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Назад"
+
+[connection signal="text_changed" from="HeroName" to="." method="OnNameChanged"]
+[connection signal="text_submitted" from="HeroName" to="." method="OnNameSubmitted"]
+[connection signal="pressed" from="Actions/Create" to="." method="CreateHero"]

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://MenuTheme.tres" id="theme"]
+
+[node name="MainMenu" type="VBoxContainer"]
+offset_right = 640.0
+offset_bottom = 744.0
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_type_variation = &"StartMenu"
+alignment = 1
+
+[node name="Create" type="Button" parent="."]
+custom_minimum_size = Vector2(488, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+text = "Создать персонажа"
+
+[node name="View" type="Button" parent="."]
+visible = false
+custom_minimum_size = Vector2(488, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Мой персонаж"
+
+[node name="Options" type="Button" parent="."]
+custom_minimum_size = Vector2(488, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Настройки"
+
+[node name="Exit" type="Button" parent="."]
+custom_minimum_size = Vector2(488, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Выйти из игры"
