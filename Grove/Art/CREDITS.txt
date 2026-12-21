@@ -1,0 +1,22 @@
+Графика окружения и персонажа
+
+Luis Zuno (Ansimuz) — Tiny RPG Adventure, бесплатный архив tiny-RPG-forest-files.zip.
+https://ansimuz.itch.io/tiny-rpg-forest
+Creative Commons Zero 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+
+Autumn.png — авторская компоновка лесной поляны из тайлов и объектов набора.
+Hero.png — hero-idle-front.png. Gem.png — gem-1.png.
+
+Шрифты
+
+Press Start 2P — The Press Start 2P Project Authors, SIL OFL 1.1.
+https://github.com/google/fonts/tree/main/ofl/pressstart2p
+Russo One — Jovanny Lemonad, SIL OFL 1.1.
+https://github.com/google/fonts/tree/main/ofl/russoone
+Тексты лицензий приложены в файлах OFL-PressStart2P.txt и OFL-RussoOne.txt.
+
+Музыка
+
+beardalaxy — Iremos Forest Theme Loop (IremosForest.ogg).
+https://opengameart.org/content/iremos-forest-theme-loop
+Creative Commons Zero 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/

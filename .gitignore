@@ -1,0 +1,11 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+.godot/
+*.pck
+!/Build/Grove.pck
+/Build/override.cfg
+/Build/*.log
+/Grove/.native/
