@@ -5,7 +5,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <None Include=".native/CharacterCore.dll" CopyToOutputDirectory="PreserveNewest"
-          CopyToPublishDirectory="PreserveNewest" TargetPath="CharacterCore.dll" />
+    <None Include="..\bin\x64\Release\CharacterCore.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Game.Tests" />
+</ItemGroup>
 </Project>
