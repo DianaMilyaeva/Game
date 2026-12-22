@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://MainMenu.tscn" id="main"]
 [ext_resource type="PackedScene" path="res://CharacterCreation.tscn" id="creation"]
 [ext_resource type="PackedScene" path="res://CharacterCard.tscn" id="card"]
+[ext_resource type="PackedScene" path="res://Battle.tscn" id="battle"]
 [ext_resource type="PackedScene" path="res://Settings.tscn" id="settings"]
 
 [node name="Grove" type="Control"]
@@ -68,6 +69,9 @@ texture = ExtResource("Icon")
 visible = false
 
 [node name="Card" parent="Menu" instance=ExtResource("card")]
+visible = false
+
+[node name="Battle" parent="Menu" instance=ExtResource("battle")]
 visible = false
 
 [node name="Settings" parent="Menu" instance=ExtResource("settings")]

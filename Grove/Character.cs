@@ -14,11 +14,15 @@ internal struct CharacterStats
 
 internal sealed record Character(string Name, CharacterStats Stats)
 {
+    internal int Health { get; set; } = Stats.Health;
+    internal int Experience { get; set; }
+    internal int Potions { get; set; } = 2;
+
     // В редакторе Godot загружает сборку из памяти, поэтому указываем каталог DLL явно.
     static Character()
     {
         string folder = Godot.OS.HasFeature("editor")
-            ? Godot.ProjectSettings.GlobalizePath("res://.native")
+            ? Path.Combine(Godot.ProjectSettings.GlobalizePath("res://"), "..", ".native")
             : AppContext.BaseDirectory;
         NativeLibrary.SetDllImportResolver(typeof(Character).Assembly, (name, _, _) =>
             name == "CharacterCore.dll" ? NativeLibrary.Load(Path.Combine(folder, name)) : IntPtr.Zero);
@@ -26,6 +30,9 @@ internal sealed record Character(string Name, CharacterStats Stats)
 
     [DllImport("CharacterCore.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern int CreateCharacter(out CharacterStats stats);
+
+    [DllImport("CharacterCore.dll", CallingConvention = CallingConvention.Cdecl)]
+    internal static extern int CalculateDamage(int attack, int defense);
 
     internal static Character Create(string name)
     {
