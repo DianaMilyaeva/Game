@@ -17,6 +17,8 @@ internal sealed record Character(string Name, CharacterStats Stats)
     internal int Health { get; set; } = Stats.Health;
     internal int Experience { get; set; }
     internal int Potions { get; set; } = 2;
+    internal bool HasWon { get; set; }
+    internal bool CanFight => Health > 0 && !HasWon;
 
     // В редакторе Godot загружает сборку из памяти, поэтому указываем каталог DLL явно.
     static Character()

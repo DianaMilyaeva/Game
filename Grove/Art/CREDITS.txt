@@ -7,6 +7,7 @@ Creative Commons Zero 1.0 Universal — https://creativecommons.org/publicdomain
 Autumn.png — авторская компоновка лесной поляны из тайлов и объектов набора.
 Hero.png — hero-idle-front.png. Gem.png — gem-1.png.
 HeroSide.png, Mole.png и Treant.png — hero-idle-side.png, mole-idle-side.png и treant-idle-side.png.
+Elder.png — treant-idle-front.png.
 
 Шрифты
 

@@ -13,8 +13,8 @@ public partial class CharacterCard : Control
         GetNode<Label>("Stats/DefenseValue").Text = hero.Stats.Defense.ToString();
         GetNode<Label>("Stats/LevelValue").Text = hero.Stats.Level.ToString();
         GetNode<Label>("Resources").Text = $"Опыт {hero.Experience}       Зелья {hero.Potions}";
-        GetNode<Button>("Fight").Visible = hero.Health > 0;
-        GetNode<Button>("Back").OffsetLeft = hero.Health > 0 ? 332 : 76;
+        GetNode<Button>("Fight").Visible = hero.CanFight;
+        GetNode<Button>("Back").OffsetLeft = hero.CanFight ? 332 : 76;
     }
 
     // Длинное имя должно поместиться в одну строку.

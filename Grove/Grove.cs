@@ -28,6 +28,7 @@ public partial class Grove : Control
         card.GetNode<Button>("Back").Pressed += OpenMenu;
         card.GetNode<Button>("Fight").Pressed += OpenBattle;
         battle.GetNode<Button>("Back").Pressed += OpenMenu;
+        battle.GetNode<Button>("Restart").Pressed += OpenCreation;
         settings.GetNode<Button>("Apply").Pressed += ApplySettings;
         settings.GetNode<Button>("Cancel").Pressed += GoBack;
 
@@ -53,7 +54,7 @@ public partial class Grove : Control
         ShowScreen(menu, "Игра");
         var fight = menu.GetNode<Button>("Fight");
         var create = menu.GetNode<Button>("Create");
-        fight.Visible = hero != null && hero.Health > 0;
+        fight.Visible = hero != null && hero.CanFight;
         create.ThemeTypeVariation = fight.Visible ? "Button" : "PrimaryButton";
         menu.GetNode<Button>("View").Visible = hero != null;
         menu.ThemeTypeVariation = hero == null ? "StartMenu" : "CompactMenu";
@@ -90,12 +91,12 @@ public partial class Grove : Control
         if (hero == null) return;
         ShowScreen(card, "Мой персонаж");
         card.Display(hero);
-        card.GetNode<Button>(hero.Health > 0 ? "Fight" : "Back").GrabFocus();
+        card.GetNode<Button>(hero.CanFight ? "Fight" : "Back").GrabFocus();
     }
 
     private void OpenBattle()
     {
-        if (hero == null || hero.Health == 0) return;
+        if (hero == null || !hero.CanFight) return;
         ShowScreen(battle, "Сражение");
         battle.Resume();
     }
