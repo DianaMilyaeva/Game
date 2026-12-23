@@ -6,6 +6,7 @@ public partial class Grove : Control
     private VBoxContainer menu = null!;
     private CharacterCreation creation = null!;
     private CharacterCard card = null!;
+    private Battle battle = null!;
     private GameSettings settings = null!;
     private Character? hero;
 
@@ -14,15 +15,19 @@ public partial class Grove : Control
         menu = GetNode<VBoxContainer>("Menu/MainMenu");
         creation = GetNode<CharacterCreation>("Menu/Creation");
         card = GetNode<CharacterCard>("Menu/Card");
+        battle = GetNode<Battle>("Menu/Battle");
         settings = GetNode<GameSettings>("Menu/Settings");
 
         menu.GetNode<Button>("Create").Pressed += OpenCreation;
+        menu.GetNode<Button>("Fight").Pressed += OpenBattle;
         menu.GetNode<Button>("View").Pressed += OpenCard;
         menu.GetNode<Button>("Options").Pressed += OpenSettings;
         menu.GetNode<Button>("Exit").Pressed += QuitGame;
 
         creation.GetNode<Button>("Actions/Back").Pressed += OpenMenu;
         card.GetNode<Button>("Back").Pressed += OpenMenu;
+        card.GetNode<Button>("Fight").Pressed += OpenBattle;
+        battle.GetNode<Button>("Back").Pressed += OpenMenu;
         settings.GetNode<Button>("Apply").Pressed += ApplySettings;
         settings.GetNode<Button>("Cancel").Pressed += GoBack;
 
@@ -36,6 +41,9 @@ public partial class Grove : Control
         menu.Visible = screen == menu;
         creation.Visible = screen == creation;
         card.Visible = screen == card;
+        battle.Visible = screen == battle;
+        GetNode<Sprite2D>("Scenery/Hero").Visible = screen != battle;
+        GetNode<Polygon2D>("Scenery/Shadow").Visible = screen != battle;
         settings.Visible = screen == settings;
         GetWindow().Title = title;
     }
@@ -43,9 +51,14 @@ public partial class Grove : Control
     private void OpenMenu()
     {
         ShowScreen(menu, "Игра");
+        var fight = menu.GetNode<Button>("Fight");
+        var create = menu.GetNode<Button>("Create");
+        fight.Visible = hero != null && hero.Health > 0;
+        create.ThemeTypeVariation = fight.Visible ? "Button" : "PrimaryButton";
         menu.GetNode<Button>("View").Visible = hero != null;
         menu.ThemeTypeVariation = hero == null ? "StartMenu" : "CompactMenu";
-        menu.GetNode<Button>("Create").GrabFocus();
+        if (fight.Visible) fight.GrabFocus();
+        else create.GrabFocus();
     }
 
     private void OpenCreation()
@@ -68,6 +81,7 @@ public partial class Grove : Control
             return;
         }
 
+        battle.Start(hero);
         OpenCard();
     }
 
@@ -76,7 +90,14 @@ public partial class Grove : Control
         if (hero == null) return;
         ShowScreen(card, "Мой персонаж");
         card.Display(hero);
-        card.GetNode<Button>("Back").GrabFocus();
+        card.GetNode<Button>(hero.Health > 0 ? "Fight" : "Back").GrabFocus();
+    }
+
+    private void OpenBattle()
+    {
+        if (hero == null || hero.Health == 0) return;
+        ShowScreen(battle, "Сражение");
+        battle.Resume();
     }
 
     private void OpenSettings()

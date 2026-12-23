@@ -17,3 +17,9 @@ extern "C" __declspec(dllexport) std::int32_t __cdecl CreateCharacter(CharacterS
     *result = CharacterStats{};
     return 1;
 }
+
+extern "C" __declspec(dllexport) std::int32_t __cdecl CalculateDamage(
+    std::int32_t attack, std::int32_t defense) noexcept
+{
+    return attack > defense ? attack - defense : 1;
+}

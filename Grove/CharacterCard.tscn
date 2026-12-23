@@ -128,11 +128,29 @@ offset_right = 558.0
 offset_bottom = 478.0
 color = Color(0.43921569, 0.25098039, 0.22352941, 1)
 
-[node name="Back" type="Button" parent="."]
+[node name="Resources" type="Label" parent="."]
 offset_left = 76.0
+offset_top = 480.0
+offset_right = 564.0
+offset_bottom = 520.0
+theme_type_variation = &"StatValue"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fight" type="Button" parent="."]
+offset_left = 76.0
+offset_top = 527.0
+offset_right = 308.0
+offset_bottom = 599.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+text = "В бой"
+
+[node name="Back" type="Button" parent="."]
+offset_left = 332.0
 offset_top = 527.0
 offset_right = 564.0
 offset_bottom = 599.0
 mouse_default_cursor_shape = 2
-theme_type_variation = &"PrimaryButton"
 text = "К меню"

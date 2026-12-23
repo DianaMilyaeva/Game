@@ -10,6 +10,15 @@ theme = ExtResource("theme")
 theme_type_variation = &"StartMenu"
 alignment = 1
 
+[node name="Fight" type="Button" parent="."]
+visible = false
+custom_minimum_size = Vector2(488, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+text = "В бой"
+
 [node name="Create" type="Button" parent="."]
 custom_minimum_size = Vector2(488, 72)
 layout_mode = 2

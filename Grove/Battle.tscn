@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Battle.cs" id="battle"]
+[ext_resource type="Theme" path="res://MenuTheme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://Art/HeroSide.png" id="hero"]
+[ext_resource type="Texture2D" path="res://Art/Mole.png" id="mole"]
+[ext_resource type="Texture2D" path="res://Art/Treant.png" id="treant"]
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.35, 0.18, 0.22, 1)
+
+[sub_resource type="StyleBoxFlat" id="red"]
+bg_color = Color(0.97, 0.42, 0.31, 1)
+
+[sub_resource type="StyleBoxFlat" id="green"]
+bg_color = Color(0.58, 0.81, 0.36, 1)
+
+[node name="Battle" type="Control"]
+offset_right = 640.0
+offset_bottom = 704.0
+theme = ExtResource("theme")
+script = ExtResource("battle")
+
+[node name="Field" type="Node2D" parent="."]
+position = Vector2(1016, 508)
+scale = Vector2(4, 4)
+texture_filter = 1
+
+[node name="HeroShadow" type="Polygon2D" parent="Field"]
+position = Vector2(-30, 0)
+color = Color(0.14, 0.047, 0.09, 0.55)
+polygon = PackedVector2Array(-8, -1, -6, -2, 6, -2, 8, -1, 8, 1, 6, 2, -6, 2, -8, 1)
+
+[node name="EnemyShadow" type="Polygon2D" parent="Field"]
+position = Vector2(19, 0)
+color = Color(0.14, 0.047, 0.09, 0.55)
+polygon = PackedVector2Array(-10, -1, -7, -2, 7, -2, 10, -1, 10, 1, 7, 2, -7, 2, -10, 1)
+
+[node name="Hero" type="Sprite2D" parent="Field"]
+position = Vector2(-30, -13)
+texture = ExtResource("hero")
+
+[node name="Mole" type="Sprite2D" parent="Field"]
+position = Vector2(19, -10)
+texture = ExtResource("mole")
+flip_h = true
+
+[node name="Treant" type="Sprite2D" parent="Field"]
+visible = false
+position = Vector2(19, -14)
+texture = ExtResource("treant")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 44.0
+offset_top = 143.0
+offset_right = 596.0
+offset_bottom = 204.0
+theme_type_variation = &"Heading"
+text = "Сражение"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyName" type="Label" parent="."]
+offset_left = 76.0
+offset_top = 214.0
+offset_right = 334.0
+offset_bottom = 254.0
+theme_type_variation = &"StatName"
+text = "Крот"
+vertical_alignment = 1
+
+[node name="EnemyHealth" type="Label" parent="."]
+offset_left = 340.0
+offset_top = 214.0
+offset_right = 564.0
+offset_bottom = 254.0
+theme_type_variation = &"StatValue"
+text = "32 / 32"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="EnemyBar" type="ProgressBar" parent="."]
+offset_left = 76.0
+offset_top = 260.0
+offset_right = 564.0
+offset_bottom = 274.0
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("red")
+value = 100.0
+show_percentage = false
+
+[node name="HeroName" type="Label" parent="."]
+offset_left = 76.0
+offset_top = 287.0
+offset_right = 334.0
+offset_bottom = 327.0
+theme_type_variation = &"StatName"
+text = "Герой"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="HeroHealth" type="Label" parent="."]
+offset_left = 340.0
+offset_top = 287.0
+offset_right = 564.0
+offset_bottom = 327.0
+theme_type_variation = &"StatValue"
+text = "100 / 100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HeroBar" type="ProgressBar" parent="."]
+offset_left = 76.0
+offset_top = 333.0
+offset_right = 564.0
+offset_bottom = 347.0
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("green")
+value = 100.0
+show_percentage = false
+
+[node name="Message" type="Label" parent="."]
+offset_left = 52.0
+offset_top = 354.0
+offset_right = 588.0
+offset_bottom = 431.0
+theme_type_variation = &"StatName"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Attack" type="Button" parent="."]
+offset_left = 76.0
+offset_top = 437.0
+offset_right = 308.0
+offset_bottom = 509.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+text = "Атака"
+
+[node name="Potion" type="Button" parent="."]
+offset_left = 332.0
+offset_top = 437.0
+offset_right = 564.0
+offset_bottom = 509.0
+mouse_default_cursor_shape = 2
+text = "Зелье (2)"
+
+[node name="Next" type="Button" parent="."]
+visible = false
+offset_left = 76.0
+offset_top = 437.0
+offset_right = 564.0
+offset_bottom = 509.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+text = "Следующий бой"
+
+[node name="Back" type="Button" parent="."]
+offset_left = 76.0
+offset_top = 527.0
+offset_right = 564.0
+offset_bottom = 599.0
+mouse_default_cursor_shape = 2
+text = "К меню"
+
+[connection signal="pressed" from="Attack" to="." method="Attack"]
+[connection signal="pressed" from="Potion" to="." method="DrinkPotion"]
+[connection signal="pressed" from="Next" to="." method="NextFight"]
