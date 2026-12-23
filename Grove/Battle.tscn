@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" path="res://Art/HeroSide.png" id="hero"]
 [ext_resource type="Texture2D" path="res://Art/Mole.png" id="mole"]
 [ext_resource type="Texture2D" path="res://Art/Treant.png" id="treant"]
+[ext_resource type="Texture2D" path="res://Art/Elder.png" id="elder"]
+[ext_resource type="Texture2D" path="res://Art/Gem.png" id="gem"]
 
 [sub_resource type="StyleBoxFlat" id="track"]
 bg_color = Color(0.35, 0.18, 0.22, 1)
@@ -49,6 +51,16 @@ flip_h = true
 visible = false
 position = Vector2(19, -14)
 texture = ExtResource("treant")
+
+[node name="Elder" type="Sprite2D" parent="Field"]
+visible = false
+position = Vector2(19, -31)
+scale = Vector2(2, 2)
+texture = ExtResource("elder")
+
+[node name="Crown" type="Sprite2D" parent="Field/Elder"]
+position = Vector2(0, -16)
+texture = ExtResource("gem")
 
 [node name="Title" type="Label" parent="."]
 offset_left = 44.0
@@ -155,6 +167,16 @@ offset_bottom = 509.0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"PrimaryButton"
 text = "Следующий бой"
+
+[node name="Restart" type="Button" parent="."]
+visible = false
+offset_left = 76.0
+offset_top = 437.0
+offset_right = 564.0
+offset_bottom = 509.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+text = "Новая игра"
 
 [node name="Back" type="Button" parent="."]
 offset_left = 76.0

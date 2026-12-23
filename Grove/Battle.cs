@@ -3,10 +3,11 @@ using System;
 
 public partial class Battle : Control
 {
-    private record Monster(string Name, int Health, int Attack, int Defense, int Experience);
+    private record Monster(string Name, int Health, int Attack, int Defense, int Experience, string Sprite);
 
-    private readonly Monster mole = new("Крот", 32, 11, 2, 10);
-    private readonly Monster treant = new("Энт", 48, 18, 4, 25);
+    private readonly Monster mole = new("Крот", 32, 11, 2, 10, "Field/Mole");
+    private readonly Monster treant = new("Энт", 48, 18, 4, 25, "Field/Treant");
+    private readonly Monster boss = new("Древний энт", 54, 19, 4, 65, "Field/Elder");
     private Character hero = null!;
     private Monster enemy = null!;
     private int enemyHealth;
@@ -21,13 +22,18 @@ public partial class Battle : Control
 
     internal void Resume()
     {
+        if (!hero.CanFight) return;
         if (enemyHealth == 0) NextFight();
         else GetNode<Button>("Attack").GrabFocus();
     }
 
     private void NextFight()
     {
-        BeginFight(enemy == mole ? treant : mole);
+        if (!hero.CanFight || enemyHealth > 0) return;
+        if (enemy == mole)
+            BeginFight(treant);
+        else if (enemy == treant)
+            BeginFight(boss);
         GetNode<Button>("Attack").GrabFocus();
     }
 
@@ -36,12 +42,20 @@ public partial class Battle : Control
         enemy = monster;
         enemyHealth = enemy.Health;
         GetNode<Label>("EnemyName").Text = enemy.Name;
-        Refresh($"Твой ход\nЗелье лечит до {PotionHealth} ед. здоровья");
+        GetNode<Label>("Title").Text = enemy == boss ? "Финал" : "Сражение";
+        if (enemy == boss)
+        {
+            hero.Health = hero.Stats.Health;
+            hero.Potions++;
+            Refresh("Здоровье восстановлено\nПолучено зелье");
+        }
+        else
+            Refresh($"Твой ход\nЗелье лечит до {PotionHealth} ед. здоровья");
     }
 
     private void Attack()
     {
-        if (hero.Health == 0 || enemyHealth == 0) return;
+        if (!hero.CanFight || enemyHealth == 0) return;
 
         int damage = Character.CalculateDamage(hero.Stats.Attack, enemy.Defense);
         var player = GetNode<Sprite2D>("Field/Hero");
@@ -50,6 +64,13 @@ public partial class Battle : Control
         if (enemyHealth == 0)
         {
             hero.Experience += enemy.Experience;
+            if (enemy == boss)
+            {
+                hero.HasWon = true;
+                Finish("Победа!", "Древний энт повержен");
+                return;
+            }
+            GetNode<Button>("Next").Text = enemy == treant ? "К финальному боссу" : "Следующий бой";
             Refresh($"Победа! Получено опыта +{enemy.Experience}\nВсего опыта {hero.Experience}");
             GetNode<Button>("Next").GrabFocus();
             return;
@@ -59,7 +80,7 @@ public partial class Battle : Control
 
     private void DrinkPotion()
     {
-        if (hero.Health == 0 || enemyHealth == 0 || hero.Potions == 0) return;
+        if (!hero.CanFight || enemyHealth == 0 || hero.Potions == 0) return;
         int heal = Math.Min(PotionHealth, hero.Stats.Health - hero.Health);
         if (heal == 0) return;
 
@@ -72,16 +93,22 @@ public partial class Battle : Control
     private void CounterAttack(string action)
     {
         int damage = Character.CalculateDamage(enemy.Attack, hero.Stats.Defense);
-        var sprite = GetNode<Sprite2D>(enemy == mole ? "Field/Mole" : "Field/Treant");
+        var sprite = GetNode<Sprite2D>(enemy.Sprite);
         CreateTween().TweenProperty(sprite, "offset:x", 0f, 0.18).From(-9f).SetDelay(0.18);
         hero.Health = Math.Max(0, hero.Health - damage);
         if (hero.Health == 0)
         {
-            Refresh("Поражение\nСоздай нового героя в меню");
-            GetNode<Button>("Back").GrabFocus();
+            Finish("Поражение", "Герой пал в бою");
             return;
         }
         Refresh($"{action}\n{enemy.Name} наносит {damage} ед. урона");
+    }
+
+    private void Finish(string title, string message)
+    {
+        GetNode<Label>("Title").Text = title;
+        Refresh($"{message}\nВсего опыта {hero.Experience}");
+        GetNode<Button>("Restart").GrabFocus();
     }
 
     private void Refresh(string message)
@@ -95,14 +122,17 @@ public partial class Battle : Control
         GetNode<Polygon2D>("Field/HeroShadow").Visible = hero.Health > 0;
         GetNode<Sprite2D>("Field/Mole").Visible = enemy == mole && enemyHealth > 0;
         GetNode<Sprite2D>("Field/Treant").Visible = enemy == treant && enemyHealth > 0;
+        GetNode<Sprite2D>("Field/Elder").Visible = enemy == boss && enemyHealth > 0;
         GetNode<Polygon2D>("Field/EnemyShadow").Visible = enemyHealth > 0;
+        GetNode<Polygon2D>("Field/EnemyShadow").Scale = enemy == boss ? new Vector2(2, 2) : Vector2.One;
 
-        bool fighting = hero.Health > 0 && enemyHealth > 0;
+        bool fighting = hero.CanFight && enemyHealth > 0;
         var potion = GetNode<Button>("Potion");
         potion.Text = $"Зелье ({hero.Potions})";
         potion.Visible = fighting;
         potion.Disabled = hero.Potions == 0 || hero.Health == hero.Stats.Health;
         GetNode<Button>("Attack").Visible = fighting;
-        GetNode<Button>("Next").Visible = enemyHealth == 0;
+        GetNode<Button>("Next").Visible = hero.CanFight && enemyHealth == 0;
+        GetNode<Button>("Restart").Visible = !hero.CanFight;
     }
 }

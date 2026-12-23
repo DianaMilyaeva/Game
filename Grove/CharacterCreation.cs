@@ -25,10 +25,18 @@ public partial class CharacterCreation : Control
 
     private void CreateHero()
     {
-        string name = GetNode<LineEdit>("HeroName").Text.Trim();
+        var input = GetNode<LineEdit>("HeroName");
+        string name = input.Text.Trim();
+        if (name.Length == 0)
+        {
+            ShowError("Введи имя героя");
+            input.GrabFocus();
+            return;
+        }
         if (!IsValidName(name))
         {
             ShowError("Добавь буквы и убери спецсимволы");
+            input.GrabFocus();
             return;
         }
 
